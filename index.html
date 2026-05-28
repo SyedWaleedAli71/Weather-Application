@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WeatherWave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Animated background blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🌊</span>
+      <span class="logo-text">WeatherWave</span>
+    </div>
+    <div class="live-clock" id="liveClock">00:00:00</div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <h1 class="hero-title">What's the weather <em>today?</em></h1>
+      <p class="hero-sub">Search any city around the world</p>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="cityInput"
+          class="search-input"
+          placeholder="Enter city name… e.g. Karachi, Tokyo, Paris"
+        />
+        <button class="search-btn" id="searchBtn">Search</button>
+      </div>
+    </section>
+
+    <!-- API Notice -->
+    <div class="api-notice" id="apiNotice">
+      ⚠️ <strong>Add your API Key:</strong> Open <code>script.js</code> and replace <code>YOUR_API_KEY_HERE</code> with your free key from <strong>openweathermap.org</strong>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-msg" id="errorMsg"></div>
+
+    <!-- Loading -->
+    <div class="loading-wrap" id="loadingWrap">
+      <div class="loader"></div>
+      <p class="loading-text">Fetching weather data…</p>
+    </div>
+
+    <!-- Weather Result -->
+    <div class="weather-result" id="weatherResult">
+
+      <!-- Main Card -->
+      <div class="main-card">
+        <div class="main-card-left">
+          <div class="city-name" id="cityName">—</div>
+          <div class="city-country" id="cityCountry">—</div>
+          <div class="weather-date" id="weatherDate">—</div>
+          <div class="temp-display">
+            <span class="temp-value" id="tempValue">—</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="weather-desc" id="weatherDesc">—</div>
+          <div class="feels-like" id="feelsLike">Feels like —°C</div>
+        </div>
+        <div class="main-card-right">
+          <div class="weather-emoji" id="weatherEmoji">🌡️</div>
+          <div class="temp-range" id="tempRange">— / —</div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">💧</div>
+          <div class="stat-info">
+            <div class="stat-label">Humidity</div>
+            <div class="stat-value" id="humidity">—%</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💨</div>
+          <div class="stat-info">
+            <div class="stat-label">Wind Speed</div>
+            <div class="stat-value" id="windSpeed">— m/s</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌡️</div>
+          <div class="stat-info">
+            <div class="stat-label">Pressure</div>
+            <div class="stat-value" id="pressure">— hPa</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-info">
+            <div class="stat-label">Visibility</div>
+            <div class="stat-value" id="visibility">— km</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">☁️</div>
+          <div class="stat-info">
+            <div class="stat-label">Cloud Cover</div>
+            <div class="stat-value" id="cloudCover">—%</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌬️</div>
+          <div class="stat-info">
+            <div class="stat-label">Wind Direction</div>
+            <div class="stat-value" id="windDir">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sun Times -->
+      <div class="sun-row">
+        <div class="sun-card sunrise">
+          <div class="sun-icon">🌅</div>
+          <div>
+            <div class="sun-label">Sunrise</div>
+            <div class="sun-time" id="sunrise">—</div>
+          </div>
+        </div>
+        <div class="sun-divider">
+          <div class="sun-line"></div>
+          <span>☀️</span>
+          <div class="sun-line"></div>
+        </div>
+        <div class="sun-card sunset">
+          <div class="sun-icon">🌇</div>
+          <div>
+            <div class="sun-label">Sunset</div>
+            <div class="sun-time" id="sunset">—</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- end weather-result -->
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
